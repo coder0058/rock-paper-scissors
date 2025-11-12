@@ -1,7 +1,6 @@
 import random
 
 def get_user_choice():
-    """Ask user for their move."""
     choices = ["rock", "paper", "scissors"]
     while True:
         choice = input("Choose (rock/paper/scissors) or 'q' to quit: ").strip().lower()
@@ -11,8 +10,14 @@ def get_user_choice():
             return choice
         print("❌ Invalid choice. Please try again.")
 
+def decide_winner(user, computer):
+    """Decide winner based on user and computer choices."""
+    if user == computer:
+        return "tie"
+    wins = {"rock": "scissors", "scissors": "paper", "paper": "rock"}
+    return "user" if wins[user] == computer else "computer"
+
 def main_game():
-    """Basic version: only get moves from user and computer."""
     print("🎮 Welcome to Rock–Paper–Scissors!")
 
     while True:
@@ -22,7 +27,14 @@ def main_game():
             break
 
         computer_choice = random.choice(["rock", "paper", "scissors"])
-        print(f"🪨 You chose {user_choice}, computer chose {computer_choice}.")
+        result = decide_winner(user_choice, computer_choice)
+
+        if result == "user":
+            print(f"✅ You chose {user_choice}, computer chose {computer_choice}. You win!")
+        elif result == "computer":
+            print(f"💻 You chose {user_choice}, computer chose {computer_choice}. Computer wins.")
+        else:
+            print(f"🤝 You both chose {user_choice}. It's a tie.")
 
         play_again = input("Play another round? (y/n): ").strip().lower()
         if play_again != "y":
