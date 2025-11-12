@@ -19,7 +19,7 @@ def determine_winner(user, computer):
 # ----------------------
 root = tk.Tk()
 root.title("Rock-Paper-Scissors")
-root.geometry("400x400")
+root.geometry("400x450")
 
 # Labels
 welcome_label = tk.Label(root, text="Welcome to Rock-Paper-Scissors!", font=("Arial", 14))
@@ -62,5 +62,27 @@ buttons_frame.pack()
 for move in ["rock", "paper", "scissors"]:
     btn = tk.Button(buttons_frame, text=move.capitalize(), width=10, command=lambda m=move: player_choice(m))
     btn.pack(side="left", padx=5)
+
+# ----------------------
+# Play Again and Quit Buttons
+# ----------------------
+def reset_game():
+    global player_score, computer_score
+    player_score = 0
+    computer_score = 0
+    score_label.config(text="Player: 0 | Computer: 0")
+    result_label.config(text="")
+
+def quit_game():
+    root.destroy()
+
+control_frame = tk.Frame(root)
+control_frame.pack(pady=20)
+
+play_again_button = tk.Button(control_frame, text="Play Again", width=10, command=reset_game)
+play_again_button.pack(side="left", padx=5)
+
+quit_button = tk.Button(control_frame, text="Quit", width=10, command=quit_game)
+quit_button.pack(side="left", padx=5)
 
 root.mainloop()
